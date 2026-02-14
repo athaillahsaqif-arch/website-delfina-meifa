@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Surprise for Delfina Meifa Amanda</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Indie+Flower&display=swap');
+
+  body, html {
+    margin: 0; padding: 0; height: 100%;
+    font-family: 'Indie Flower', cursive, Arial, sans-serif;
+    background: pink url('https://www.transparenttextures.com/patterns/pw-pattern.png') repeat;
+    overflow-x: hidden;
+  }
+
+  .flower-decoration {
+    position: fixed;
+    pointer-events: none;
+    opacity: 0.15;
+    filter: drop-shadow(0 0 3px #f07);
+  }
+
+  /* Positions for multiple flower decorations */
+  .flower1 { top: 20px; left: 20px; width: 120px; }
+  .flower2 { top: 150px; right: 40px; width: 100px; }
+  .flower3 { bottom: 100px; left: 50px; width: 130px; }
+  .flower4 { bottom: 30px; right: 30px; width: 110px; }
+  .flower5 { top: 300px; left: 200px; width: 90px; }
+
+  #container {
+    max-width: 480px; 
+    margin: 50px auto;
+    background: rgba(255 255 255 / 0.9);
+    border-radius: 20px;
+    box-shadow: 0 0 15px #f06292;
+    padding: 30px 25px;
+    text-align: center;
+    user-select: none;
+  }
+
+  h1 {
+    color: #c2185b;
+    font-weight: 700;
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+  }
+
+  button {
+    cursor: pointer;
+    font-family: 'Indie Flower', cursive;
+    font-size: 1.3rem;
+    background: linear-gradient(135deg, #f06292, #ec407a);
+    border: none;
+    border-radius: 25px;
+    color: white;
+    padding: 12px 30px;
+    margin-top: 20px;
+    transition: background 0.3s ease;
+    box-shadow: 0 4px 10px #f48fb1;
+  }
+
+  button:hover, button:focus {
+    background: linear-gradient(135deg, #ec407a, #e91e63);
+    outline: none;
+  }
+
+  .options {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 25px;
+  }
+
+  .option-btn {
+    background: #f48fb1;
+    border: 2px solid #d81b60;
+    padding: 15px 35px;
+    font-size: 1.2rem;
+    border-radius: 40px;
+    color: #880e4f;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+
+  .option-btn:hover {
+    background: #880e4f;
+    color: #ffd1dc;
+  }
+
+  /* Animasi menangis */
+  .crying {
+    font-size: 5rem;
+    animation: tears 1s infinite;
+    color: #2196f3;
+    user-select: none;
+  }
+
+  @keyframes tears {
+    0%, 50%, 100% { transform: translateY(0); }
+    25%, 75% { transform: translateY(12px); }
+  }
+
+  /* Animasi bahagia */
+  .happy {
+    font-size: 5rem;
+    animation: happyBounce 1.2s ease infinite alternate;
+    color: #ff4081;
+    user-select: none;
+  }
+
+  @keyframes happyBounce {
+    0% { transform: scale(1) translateY(0); }
+    100% { transform: scale(1.2) translateY(-15px); }
+  }
+
+  /* Mini games balon */
+  #balloon-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin: 30px 0 10px;
+  }
+
+  .balloon {
+    position: relative;
+    width: 60px;
+    height: 90px;
+    background: radial-gradient(circle at 35% 35%, #f48fb1, #c2185b);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    cursor: pointer;
+    box-shadow: inset -4px -10px 14px rgba(255 255 255 / 0.4);
+    transition: transform 0.3s ease;
+    user-select: none;
+  }
+
+  .balloon.pop {
+    animation: popBalloon 0.4s forwards;
+    cursor: default;
+  }
+
+  @keyframes popBalloon {
+    0% { transform: scale(1) translateY(0); opacity: 1; }
+    100% { transform: scale(0) translateY(-50px); opacity: 0; }
+  }
+
+  .letter {
+    display: none;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-top: 15px;
+    color: #880e4f;
+  }
+  
+  #letter-visible {
+    display: block !important;
+  }
+
+  /* Foto di slide akhir */
+  #final-photo {
+    margin: 25px auto;
+    max-width: 250px;
+    border-radius: 20px;
+    box-shadow: 0 0 20px #f06292;
+  }
+
+  /* Text di bawah gambar */
+  .final-text {
+    color: #ad1457;
+    font-size: 1.5rem;
+    margin-top: 15px;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+
+<!-- Dekorasi bunga (gunakan SVG bunga sederhana) -->
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Beautiful_flower_icon.svg/120px-Beautiful_flower_icon.svg.png" class="flower-decoration flower1" alt="flower" />
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Beautiful_flower_icon.svg/120px-Beautiful_flower_icon.svg.png" class="flower-decoration flower2" alt="flower" />
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Beautiful_flower_icon.svg/120px-Beautiful_flower_icon.svg.png" class="flower-decoration flower3" alt="flower" />
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Beautiful_flower_icon.svg/120px-Beautiful_flower_icon.svg.png" class="flower-decoration flower4" alt="flower" />
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Beautiful_flower_icon.svg/120px-Beautiful_flower_icon.svg.png" class="flower-decoration flower5" alt="flower" />
+
+<div id="container">
+
+  <!-- Slide 1 -->
+  <div class="slide" id="slide1">
+    <h1>Haii Delfina Meifa Amanda</h1>
+    <button id="startBtn">Klik disini buat lanjut</button>
+  </div>
+
+  <!-- Slide 2 -->
+  <div class="slide" id="slide2" style="display:none;">
+    <h1>Kamu sayang aku gaa?</h1>
+    <div class="options">
+      <button class="option-btn" data-answer="iya">iyaaa</button>
+      <button class="option-btn" data-answer="tidak">tidak</button>
+    </div>
+    <div id="cryingAnim2" style="margin-top: 40px;"></div>
+  </div>
+
+  <!-- Slide 3 -->
+  <div class="slide" id="slide3" style="display:none;">
+    <h1>Kamu mau tau gaa?</h1>
+    <div class="options">
+      <button class="option-btn" data-answer="iya">iyaaa</button>
+      <button class="option-btn" data-answer="tidak">tidak</button>
+    </div>
+    <div id="cryingAnim3" style="margin-top:40px;"></div>
+  </div>
+
+  <!-- Slide 4 -->
+  <div class="slide" id="slide4" style="display:none;">
+    <h1>Aku punya suatu hal buat kamu, kamu bakal suka ga??</h1>
+    <div class="options">
+      <button class="option-btn" data-answer="iya">iyaaa</button>
+      <button class="option-btn" data-answer="tidak">tidak</button>
+    </div>
+    <div id="cryingAnim4" style="margin-top:40px;"></div>
+  </div>
+
+  <!-- Slide 5 -->
+  <div class="slide" id="slide5" style="display:none;">
+    <h1>Kamu penasaran apa tidak?</h1>
+    <div class="options">
+      <button class="option-btn" data-answer="iya">iyaaa</button>
+      <button class="option-btn" data-answer="tidak">tidak</button>
+    </div>
+    <div id="cryingAnim5" style="margin-top:20px;"></div>
+    <div id="cryingText5" style="color:#880e4f; font-size:1.3rem; margin-top:10px; display:none;">why don't you chose yess😔</div>
+  </div>
+
+  <!-- Slide 6 (Happy Animation + Mini Game) -->
+  <div class="slide" id="slide6" style="display:none;">
+    <h1 class="happy" aria-label="Happy emoji">😊🎉</h1>
+    <h2>Yay! Ayo main mini game meletuskan balon 🎈</h2>
+    <div id="balloon-container"></div>
+  </div>
+
+  <!-- Slide 7 (Setelah mini game) -->
+  <div class="slide" id="slide7" style="display:none;">
+    <p style="font-size: 1.3rem; font-weight: 600; color: #880e4f;">
+      cieee penasaran, ditungguu yaaaaa🤍
+    </p>
+    <p class="final-text">akuu sayangg bangett samaa kamuu</p>
+  </div>
+
+  <!-- Slide 8 (Slide terakhir) -->
+  <div class="slide" id="slide8" style="display:none;">
+    <h1 style="color:#d81b60; margin-bottom: 25px;">LOVEEE UUUU</h1>
+    <img src="https://i.imgur.com/U4Ta7UY.png" alt="Foto" id="final-photo" />
+  </div>
+
+</div>
+
+<script>
+  // Ganti URL di bawah dengan URL data image Anda atau base64 jika perlu
+  // Karena Anda mengirimkan gambar langsung, saya gunakan data url simpan dulu local
+
+  // Ambil semua slide
+  const slides = document.querySelectorAll('.slide');
+  let currentSlide = 1;
+
+  // Fungsi pindah slide
+  function showSlide(n) {
+    slides.forEach((slide, i) => {
+      slide.style.display = (i === n - 1) ? 'block' : 'none';
+    });
+    currentSlide = n;
+  }
+
+  // Start tombol dari slide 1 ke 2
+  document.getElementById('startBtn').onclick = () => {
+    showSlide(2);
+  }
+
+  // Function handle jawaban di slide 2 - 5
+  const questionsSlides = [2, 3, 4, 5];
+  questionsSlides.forEach(slideNum => {
+    const slide = document.getElementById(`slide${slideNum}`);
+    slide.querySelectorAll('.option-btn').forEach(btn => {
+      btn.onclick = () => {
+        const ans = btn.getAttribute('data-answer');
+        if (slideNum === 2) {
+          if (ans === 'tidak') {
+            showCryingAnimation('cryingAnim2');
+            // Tidak lanjut selama 3 detik lalu kembali pilihan
+            setTimeout(() => {
+              clearAnimation('cryingAnim2');
+            },3000);
+          } else {
+            showSlide(3);
+          }
+        }
+        else if (slideNum === 3){
+          if (ans === 'tidak') {
+            showCryingAnimation('cryingAnim3');
+            setTimeout(() => clearAnimation('cryingAnim3'), 3000);
+          } else {
+            showSlide(4);
+          }
+        }
+        else if (slideNum === 4){
+          if (ans === 'tidak') {
+            showCryingAnimation('cryingAnim4');
+            setTimeout(() => clearAnimation('cryingAnim4'), 3000);
+          } else {
+            showSlide(5);
+          }
+        }
+        else if (slideNum === 5) {
+          if (ans === 'tidak') {
+            // Menangis selama 5 detik + text "why don't you chose yess😔"
+            const cryingContainer = document.getElementById('cryingAnim5');
+            const cryingText = document.getElementById('cryingText5');
+            cryingContainer.innerHTML = '<div class="crying">😢</div>';
+            cryingText.style.display = 'block';
+            Array.from(slide.querySelectorAll('.option-btn')).forEach(b => b.disabled = true);
+            setTimeout(() => {
+              cryingContainer.innerHTML = '';
+              cryingText.style.display = 'none';
+              Array.from(slide.querySelectorAll('.option-btn')).forEach(b => b.disabled = false);
+            }, 5000);
+          } else {
+            showSlide(6);
+            startBalloonGame();
+          }
+        }
+      };
+    });
+  });
+
+  // Fungsi animasi menangis
+  function showCryingAnimation(containerId) {
+    const container = document.getElementById(containerId);
+    container.innerHTML = '<div class="crying">😭</div>';
+  }
+
+  function clearAnimation(containerId) {
+    const container = document.getElementById(containerId);
+    container.innerHTML = '';
+  }
+
+  /* Mini games meletuskan balon 12 kali untuk slide 6 */
+  const balloonContainer = document.getElementById('balloon-container');
+  let poppedCount = 0;
+
+  function startBalloonGame() {
+    poppedCount = 0;
+    balloonContainer.innerHTML = '';
+
+    for(let i=0; i<12; i++){
+      const balloon = document.createElement('div');
+      balloon.classList.add('balloon');
+      balloon.title = `Balon ke-${i+1}`;
+
+      balloon.onclick = () => {
+        if (balloon.classList.contains('pop')) return;
+        balloon.classList.add('pop');
+        poppedCount++;
+        if (poppedCount === 12) {
+          setTimeout(() => {
+            showSlide(7);
+            setTimeout(() => showSlide(8), 6000);
+          }, 500);
+        }
+      };
+
+      balloonContainer.appendChild(balloon);
+    }
+  }
+
+  // Memastikan mulai di slide pertama
+  showSlide(1);
+</script>
+
+</body>
+</html>
